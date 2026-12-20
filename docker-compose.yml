@@ -1,14 +1,17 @@
 version: '3.9'
 
 services:
-  app:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    ports:
-      - "3000:3000"
+  db:
+    image: pgvector/pgvector:pg17
+    restart: always
     environment:
-      - NODE_ENV=development
+      - POSTGRES_USER=ai_assistant
+      - POSTGRES_PASSWORD=ai_assistant
+      - POSTGRES_DB=ai_assistant
+    ports:
+      - '127.0.0.1:55432:5432'
     volumes:
-      - .:/app
-      - /app/node_modules
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
