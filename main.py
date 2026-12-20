@@ -6,7 +6,7 @@ import sys
 from google import genai
 from google.genai import types
 from langchain_core.prompts import ChatPromptTemplate
-from langchain_google_genai import ChatGoogleGenerativeAI
+
 from langchain_core.tools import tool
 from langchain.agents import create_agent
 from pgvector import Vector
@@ -42,20 +42,6 @@ class EmbeddingTaskType(StrEnum):
 	RETRIEVAL_DOCUMENT='RETRIEVAL_DOCUMENT'
 	RETRIEVAL_QUERY='RETRIEVAL_QUERY'
 
-
-
-# def embed(texts: list[str], task_type: EmbeddingTaskType) -> list[list[float]]:
-#     with genai.Client(api_key=os.environ['GEMINI_API_KEY']) as client:
-#         response = client.models.embed_content(
-#             model=EMBEDDING_MODEL,
-#             contents=texts,
-#             config=types.EmbedContentConfig(
-#                 task_type=task_type,
-#                 output_dimensionality=DIMENSIONS
-#             )
-#         )
-    
-#     return [embedding.values for embedding in response.embeddings]
 
 def embed(
     texts: list[str],
